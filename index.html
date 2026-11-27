@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon pack generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise workshop tool, quiet and exact.
+   IDEA: a printer's proof sheet, every icon size pinned at true scale.
+   PICTURE: a 16px favicon blown up on its pixel grid, beside a 1:1 size ladder.
+   COLOUR and TYPE: white, black, concrete planes, safety yellow on the download only; Hanken Grotesk.
+   LAYOUT: modest title, proof stage left, control column right, then pack contents and snippets. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ececea);--mute:light-dark(#5b5b58,#a3a39f);--plane:light-dark(#d8d8d4,#262624);--card:light-dark(#ffffff,#1f1f1e);--line:light-dark(#bdbdb8,#3a3a37);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:0}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:20px;margin:0 0 12px;font-weight:700}
+p.sub{margin:0;color:var(--mute);max-width:66ch}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.stage{background:var(--plane);padding:clamp(16px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.zoom{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated;background:repeating-conic-gradient(#cfcfca 0 25%,#f4f4f1 0 50%) 0 0/20px 20px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 30px rgba(0,0,0,.18)}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+.tab{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:10px 10px 0 0;padding:9px 14px;max-width:260px;font-size:13px;box-shadow:0 -1px 0 var(--line) inset}
+.tab canvas{width:16px;height:16px;flex:none}
+.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:34px;background:var(--card);opacity:.6;margin-bottom:20px;border-radius:0 8px 8px 8px}
+.ladder{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin-bottom:22px}
+.ladder figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ladder canvas{display:block;background:repeating-conic-gradient(#cfcfca 0 25%,#f4f4f1 0 50%) 0 0/8px 8px}
+.ladder figcaption{font-size:13px;color:var(--mute);white-space:nowrap}
+.dl{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;background:var(--y);color:#111;font:800 18px/1 "Hanken Grotesk",sans-serif;cursor:pointer;border-radius:2px;box-shadow:0 2px 0 #111}
+.dl:hover{filter:brightness(.97)}.dl:active{transform:translateY(1px);box-shadow:0 1px 0 #111}
+.dl:disabled{opacity:.6;cursor:progress}
+.status{min-height:1.5em;font-size:14px;margin:10px 0 0}
+.panel{display:grid;gap:22px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 0;display:grid;gap:12px}
+legend{font-weight:700;padding:0 8px 0 0;font-size:15px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input[type=text],select{font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:9px 10px;min-height:44px;width:100%}
+input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:2px;padding:2px;background:var(--card);flex:none}
+input[type=range]{width:100%;accent-color:var(--ink);min-height:30px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.row label.f{display:grid;gap:4px;align-items:start;font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:2px}
+.seg button{min-height:44px;border:0;background:transparent;color:var(--ink);font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.drop{display:grid;place-items:center;text-align:center;min-height:110px;border:1.5px dashed var(--mute);border-radius:2px;padding:14px;cursor:pointer;font-size:14px;color:var(--mute)}
+.drop.over{border-color:var(--ink);background:var(--plane)}
+.drop b{color:var(--ink);font-size:15px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.warn{font-size:13px;color:light-dark(#8a4a00,#ffb661);margin:0}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:start}
+.files{list-style:none;margin:0;padding:0;columns:2 180px;column-gap:24px;font-size:14px}
+.files li{break-inside:avoid;padding:3px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.files .d{color:var(--mute)}
+.snip{margin-bottom:22px}
+.snip .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.snip h3{font-size:15px;margin:0}
+.copy{min-height:36px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 14px "Hanken Grotesk",sans-serif;border-radius:2px;cursor:pointer}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;margin:0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:2px;max-height:360px}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.zoom{max-width:320px}}
+@media(prefers-reduced-motion:no-preference){.dl{transition:filter .15s,transform .05s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Favicon pack generator</h1>
+  <p class="sub">One image in, the full favicon-generator.org pack out: 22 PNGs, <code>favicon.ico</code>, <code>manifest.json</code> and <code>browserconfig.xml</code>, zipped. Everything runs in your browser; nothing is uploaded.</p>
+</div></header>
+
+<main class="band"><div class="wrap work">
+  <section class="stage" aria-label="Preview">
+    <div>
+      <canvas id="zoom" class="zoom" width="320" height="320" aria-label="16 by 16 favicon, enlarged"></canvas>
+      <p class="cap">favicon-16x16.png, enlarged 20×. This is what a browser tab really gets.</p>
+    </div>
+    <div>
+      <div class="tab"><canvas id="tabIcon" width="32" height="32"></canvas><span id="tabName">My App</span></div>
+      <div class="bar"></div>
+      <div class="ladder" id="ladder"></div>
+      <button class="dl" id="dl" type="button">Download favicon pack (.zip)</button>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </section>
+
+  <form class="panel" id="panel" autocomplete="off">
+    <fieldset>
+      <legend>Source</legend>
+      <div class="seg" role="group" aria-label="Source type">
+        <button type="button" data-mode="image" aria-pressed="false">Image</button>
+        <button type="button" data-mode="text" aria-pressed="true">Letters</button>
+      </div>
+      <div id="imgBox" hidden>
+        <label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif">
+          <span><b id="dropTitle">Drop your logo here, or click to choose</b><br>Square PNG or SVG, 512px or larger works best</span></label>
+        <p class="warn" id="imgWarn" hidden></p>
+      </div>
+      <div id="txtBox" class="row">
+        <label class="f" style="flex:1">Letters (1 to 3)<input type="text" id="text" maxlength="3" value="A"></label>
+        <label class="f">Colour<input type="color" id="fg" value="#ffe600"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Style</legend>
+      <div class="row">
+        <input type="color" id="bg" value="#111111" aria-label="Background colour">
+        <label><input type="checkbox" id="transparent"> Transparent background</label>
+      </div>
+      <label class="f">Padding <span id="padV">12%</span><input type="range" id="pad" min="0" max="30" value="12"></label>
+      <label class="f">Corner radius <span id="radV">0%</span><input type="range" id="radius" min="0" max="50" value="0"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Manifest</legend>
+      <label class="f">App name<input type="text" id="name" value="My App"></label>
+      <label class="f">Description<input type="text" id="desc" value="" placeholder="Optional"></label>
+      <div class="row">
+        <label class="f" style="flex:1">Display<select id="display"><option>fullscreen</option><option>standalone</option><option>minimal-ui</option><option>browser</option></select></label>
+        <label class="f">Theme<input type="color" id="theme" value="#ffffff"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pack layout</legend>
+      <label><input type="radio" name="layout" value="flat" checked> Flat, like favicon-generator.org</label>
+      <label><input type="radio" name="layout" value="rails"> Rails folders, unzip at the app root</label>
+      <label id="extraRow"><input type="checkbox" id="extra"> Also add apple-icon.png and apple-icon-precomposed.png</label>
+    </fieldset>
+  </form>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap lower">
+  <div>
+    <h2>In the zip</h2>
+    <ul class="files" id="files"></ul>
+  </div>
+  <div id="snips"></div>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const SETS = {android:[36,48,72,96,144,192], apple:[57,60,72,76,114,120,144,152,180], favicon:[16,32,96], ms:[70,144,150,310]};
+const PREFIX = {android:'android-icon', apple:'apple-icon', favicon:'favicon', ms:'ms-icon'};
+const DENS = {36:'0.75',48:'1.0',72:'1.5',96:'2.0',144:'3.0',192:'4.0'};
+const ICO = [16,32,48];
+const LADDER = [16,32,57,96,152,192];
+const KEYS = ['mode','text','fg','bg','transparent','pad','radius','name','desc','theme','display','layout','extra'];
+const st = {mode:'text', img:null, text:'A', fg:'#ffe600', bg:'#111111', transparent:false, pad:12, radius:0, name:'My App', desc:'', theme:'#ffffff', display:'fullscreen', layout:'flat', extra:false};
+try { Object.assign(st, JSON.parse(localStorage.getItem('favpack') || '{}'), {img:null}); } catch (e) {}
+if (st.mode === 'image') st.mode = 'text';
+const enc = s => new TextEncoder().encode(s);
+const icons = () => Object.keys(SETS).flatMap(k => SETS[k].map(s => ({file:`${PREFIX[k]}-${s}x${s}.png`, size:s})));
+
+/* ---------- rendering ---------- */
+const S = 1024, M = document.createElement('canvas'); M.width = M.height = S;
+let pyramid = [];
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function drawMaster() {
+  const c = M.getContext('2d'); c.clearRect(0,0,S,S); c.save();
+  const r = st.radius/100*S;
+  if (r > 0) { rrect(c,0,0,S,S,r); c.clip(); }
+  if (!st.transparent) { c.fillStyle = st.bg; c.fillRect(0,0,S,S); }
+  const p = st.pad/100*S, box = S - 2*p;
+  if (st.mode === 'image' && st.img) {
+    const w = st.img.naturalWidth || S, h = st.img.naturalHeight || S, k = Math.min(box/w, box/h);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(st.img, (S-w*k)/2, (S-h*k)/2, w*k, h*k);
+  } else if (st.mode === 'text' && st.text.trim()) {
+    let fs = box*0.86; c.fillStyle = st.fg; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    const set = () => c.font = `800 ${fs}px "Hanken Grotesk", system-ui, sans-serif`;
+    set(); let m = c.measureText(st.text);
+    while ((m.width > box || m.actualBoundingBoxAscent + m.actualBoundingBoxDescent > box) && fs > 20) { fs *= 0.94; set(); m = c.measureText(st.text); }
+    const a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
+    c.fillText(st.text, S/2, S/2 + (a - d)/2);
+  }
+  c.restore();
+  pyramid = [M]; let w = S;
+  while (w > 32) { const t = document.createElement('canvas'); t.width = t.height = w/2; const x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(pyramid[pyramid.length-1],0,0,w/2,w/2); pyramid.push(t); w /= 2; }
+}
+function scaled(size) {
+  let src = pyramid[0];
+  for (const lv of pyramid) if (lv.width >= size*2) src = lv;
+  const o = document.createElement('canvas'); o.width = o.height = size;
+  const x = o.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(src, 0, 0, size, size); return o;
+}
+function drawZoom() {
+  const z = $('#zoom'), c = z.getContext('2d'), s16 = scaled(16);
+  c.clearRect(0,0,320,320); c.imageSmoothingEnabled = false; c.drawImage(s16,0,0,320,320);
+  c.strokeStyle = 'rgba(128,128,128,.35)'; c.lineWidth = 1; c.beginPath();
+  for (let i = 1; i < 16; i++) { c.moveTo(i*20+.5,0); c.lineTo(i*20+.5,320); c.moveTo(0,i*20+.5); c.lineTo(320,i*20+.5); }
+  c.stroke();
+  const t = $('#tabIcon').getContext('2d'); t.clearRect(0,0,32,32); t.drawImage(scaled(32),0,0);
+}
+$('#ladder').innerHTML = LADDER.map(s => `<figure><canvas width="${s}" height="${s}" style="width:${s}px;height:${s}px" data-s="${s}"></canvas><figcaption>${s}px</figcaption></figure>`).join('');
+function drawLadder() { for (const cv of document.querySelectorAll('#ladder canvas')) { const s = +cv.dataset.s, x = cv.getContext('2d'); x.clearRect(0,0,s,s); x.drawImage(scaled(s),0,0); } }
+
+/* ---------- text files ---------- */
+const manifestJSON = () => JSON.stringify(Object.assign({name: st.name || 'App'}, st.desc ? {description: st.desc} : {}, {
+  display: st.display, background_color: st.transparent ? '#ffffff' : st.bg, theme_color: st.theme,
+  icons: SETS.android.map(s => ({src:`/android-icon-${s}x${s}.png`, sizes:`${s}x${s}`, type:'image/png', density:DENS[s]}))
+}), null, 1);
+const erb = () => `{
+  "background_color": ${JSON.stringify(st.transparent ? 'white' : st.bg)},
+  "description": ${JSON.stringify(st.desc)},
+  "display": ${JSON.stringify(st.display)},
+  "name": ${JSON.stringify(st.name || 'App')},
+  "theme_color": ${JSON.stringify(st.theme)},
+  "icons": [
+    <% files = Dir.entries(Rails.root.join("app/assets/images/icons/")).select {|f| !File.directory? f} %>
+    <% files.each_with_index do |file, index| %>
+      <% match = file.match(/.+-(?<size>\\d{2,3}x\\d{2,3}).png/) %>
+      {
+        "src": "<%= image_path "icons/#{file}" %>",
+        "sizes": "<%= match && match[:size] %>",
+        "type": "image/png"
+      }<%= "," unless (files.size - 1) == index %>
+    <% end %>
+  ]
+}
+`;
+const browserconfig = () => `<?xml version="1.0" encoding="utf-8"?>
+<browserconfig><msapplication><tile><square70x70logo src="/ms-icon-70x70.png"/><square150x150logo src="/ms-icon-150x150.png"/><square310x310logo src="/ms-icon-310x310.png"/><TileColor>${st.theme}</TileColor></tile></msapplication></browserconfig>
+`;
+const headFlat = () => [
+  ...SETS.apple.map(s => `<link rel="apple-touch-icon" sizes="${s}x${s}" href="/apple-icon-${s}x${s}.png">`),
+  `<link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">`,
+  ...SETS.favicon.map(s => `<link rel="icon" type="image/png" sizes="${s}x${s}" href="/favicon-${s}x${s}.png">`),
+  `<link rel="manifest" href="/manifest.json">`,
+  `<meta name="msapplication-TileColor" content="${st.theme}">`,
+  `<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">`,
+  `<meta name="theme-color" content="${st.theme}">`].join('\n') + '\n';
+const headRails = () => `<%# app/views/layouts/application.html.erb, inside <head> %>
+<% [${SETS.apple.join(', ')}].each do |size| %>
+  <link rel="apple-touch-icon" sizes="<%= size %>x<%= size %>" href="<%= image_path "icons/apple-icon-#{size}x#{size}.png" %>">
+<% end %>
+<link rel="icon" type="image/png" sizes="192x192" href="<%= image_path "icons/android-icon-192x192.png" %>">
+<% [16, 32, 96].each do |size| %>
+  <link rel="icon" type="image/png" sizes="<%= size %>x<%= size %>" href="<%= image_path "icons/favicon-#{size}x#{size}.png" %>">
+<% end %>
+<link rel="manifest" href="<%= asset_path "manifest.json" %>">
+<meta name="msapplication-TileColor" content="${st.theme}">
+<meta name="msapplication-TileImage" content="<%= image_path "icons/ms-icon-144x144.png" %>">
+<meta name="theme-color" content="${st.theme}">
+`;
+
+/* ---------- binary: png, ico, zip ---------- */
+const png = cv => new Promise((res, rej) => cv.toBlob(b => b ? b.arrayBuffer().then(a => res(new Uint8Array(a))) : rej(new Error('PNG encode failed')), 'image/png'));
+async function ico() {
+  const imgs = []; for (const s of ICO) imgs.push(await png(scaled(s)));
+  const head = 6 + 16*ICO.length, out = new Uint8Array(head + imgs.reduce((a,b) => a + b.length, 0)), v = new DataView(out.buffer);
+  v.setUint16(0,0,true); v.setUint16(2,1,true); v.setUint16(4,ICO.length,true);
+  let off = head;
+  ICO.forEach((s,i) => { const p = 6+16*i; out[p] = s; out[p+1] = s; v.setUint16(p+4,1,true); v.setUint16(p+6,32,true); v.setUint32(p+8,imgs[i].length,true); v.setUint32(p+12,off,true); out.set(imgs[i],off); off += imgs[i].length; });
+  return out;
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files) {
+  const n = new Date(), time = (n.getHours()<<11)|(n.getMinutes()<<5)|(n.getSeconds()>>1), date = ((n.getFullYear()-1980)<<9)|((n.getMonth()+1)<<5)|n.getDate();
+  const parts = [], cd = []; let off = 0;
+  for (const f of files) {
+    const nm = enc(f.name), d = f.data, crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,time,true); h.setUint16(12,date,true); h.setUint32(14,crc,true); h.setUint32(18,d.length,true); h.setUint32(22,d.length,true); h.setUint16(26,nm.length,true); h.setUint16(28,0,true);
+    parts.push(h, nm, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+    c.setUint16(12,time,true); c.setUint16(14,date,true); c.setUint32(16,crc,true); c.setUint32(20,d.length,true); c.setUint32(24,d.length,true); c.setUint16(28,nm.length,true);
+    c.setUint32(42,off,true); cd.push(c, nm);
+    off += 30 + nm.length + d.length;
+  }
+  const size = cd.reduce((a,p) => a + p.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,size,true); e.setUint32(16,off,true);
+  return new Blob([...parts, ...cd, e], {type:'application/zip'});
+}
+function packNames() {
+  const rails = st.layout === 'rails', dir = rails ? 'app/assets/images/icons/' : '';
+  const L = icons().map(i => ({name: dir + i.file, kind:'png', size:i.size}));
+  if (!rails && st.extra) L.push({name:'apple-icon.png', kind:'png', size:192}, {name:'apple-icon-precomposed.png', kind:'png', size:192});
+  L.push({name:(rails ? 'public/' : '') + 'favicon.ico', kind:'ico'});
+  if (rails) L.push({name:'app/assets/config/manifest.json.erb', kind:'txt', text:erb});
+  else L.push({name:'manifest.json', kind:'txt', text:manifestJSON}, {name:'browserconfig.xml', kind:'txt', text:browserconfig});
+  return L;
+}
+async function buildPack() {
+  const out = [];
+  for (const f of packNames()) out.push({name:f.name, data: f.kind === 'png' ? await png(scaled(f.size)) : f.kind === 'ico' ? await ico() : enc(f.text())});
+  return out;
+}
+
+/* ---------- UI ---------- */
+function renderFiles() {
+  $('#files').innerHTML = packNames().map(f => { const i = f.name.lastIndexOf('/'); return `<li>${i < 0 ? '' : `<span class="d">${f.name.slice(0,i+1)}</span>`}${f.name.slice(i+1)}</li>`; }).join('');
+}
+const SNIPS = [];
+function renderSnips() {
+  const rails = st.layout === 'rails';
+  const list = rails
+    ? [['Layout <head> tags', headRails(), 'Sprockets only compiles the manifest if it is linked: add <code>//= link manifest.json</code> to <code>app/assets/config/manifest.js</code>.'],
+       ['app/assets/config/manifest.json.erb', erb(), 'Already in the zip. It lists every file in the icons folder, as in the Le Wagon lesson.']]
+    : [['HTML <head> tags', headFlat(), 'Paths assume the files sit at the site root, next to favicon.ico.'],
+       ['manifest.json', manifestJSON(), '']];
+  SNIPS.length = 0; SNIPS.push(...list.map(s => s[1]));
+  $('#snips').innerHTML = list.map((s,i) => `<div class="snip"><div class="hd"><h3></h3><button class="copy" type="button" data-i="${i}">Copy</button></div><pre></pre>${s[2] ? `<p class="note">${s[2]}</p>` : ''}</div>`).join('');
+  document.querySelectorAll('#snips .snip').forEach((el,i) => { el.querySelector('h3').textContent = list[i][0]; el.querySelector('pre').textContent = list[i][1]; });
+}
+function syncUI() {
+  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', b.dataset.mode === st.mode);
+  $('#imgBox').hidden = st.mode !== 'image'; $('#txtBox').hidden = st.mode !== 'text';
+  $('#bg').disabled = st.transparent;
+  $('#padV').textContent = st.pad + '%'; $('#radV').textContent = st.radius + '%';
+  $('#extraRow').hidden = st.layout === 'rails';
+  $('#tabName').textContent = st.name || 'App';
+}
+let raf = 0;
+function update() {
+  syncUI();
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => { drawMaster(); drawZoom(); drawLadder(); renderFiles(); renderSnips(); });
+  try { const o = {}; for (const k of KEYS) o[k] = st[k]; localStorage.setItem('favpack', JSON.stringify(o)); } catch (e) {}
+}
+// fill controls from state
+for (const k of ['text','fg','bg','pad','radius','name','desc','theme','display']) $('#'+k).value = st[k];
+$('#transparent').checked = st.transparent; $('#extra').checked = st.extra;
+document.querySelector(`input[name=layout][value=${st.layout === 'rails' ? 'rails' : 'flat'}]`).checked = true;
+
+$('#panel').addEventListener('input', e => {
+  const t = e.target;
+  if (t.name === 'layout') st.layout = t.value;
+  else if (t.type === 'checkbox') st[t.id] = t.checked;
+  else if (t.type === 'range') st[t.id] = +t.value;
+  else if (t.id in st) st[t.id] = t.value;
+  update();
+});
+$('#panel').addEventListener('submit', e => e.preventDefault());
+for (const b of document.querySelectorAll('.seg button')) b.addEventListener('click', () => { st.mode = b.dataset.mode; update(); });
+
+function loadFile(f) {
+  if (!f || !/^image\//.test(f.type)) { setStatus('That file is not an image.'); return; }
+  const img = new Image();
+  img.onload = () => {
+    st.img = img; st.mode = 'image'; $('#dropTitle').textContent = f.name;
+    const w = img.naturalWidth, h = img.naturalHeight, warn = $('#imgWarn');
+    const msgs = [];
+    if (w && Math.min(w,h) < 310) msgs.push(`Your image is ${w}×${h}px, so the 310px tile will be upscaled and soft. 512px or more is best.`);
+    if (w && h && w !== h) msgs.push('Not square: it will be centred inside a square.');
+    warn.textContent = msgs.join(' '); warn.hidden = !msgs.length;
+    setStatus(''); update();
+  };
+  img.onerror = () => setStatus('Could not read that image. Try a PNG or JPG.');
+  img.src = URL.createObjectURL(f);
+}
+$('#file').addEventListener('change', e => loadFile(e.target.files[0]));
+const drop = $('#drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); loadFile(e.dataTransfer.files[0]); });
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+
+$('#snips').addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  try { await navigator.clipboard.writeText(SNIPS[+b.dataset.i]); b.textContent = 'Copied'; }
+  catch (err) { const pre = b.closest('.snip').querySelector('pre'), r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press Ctrl/Cmd+C'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+});
+
+const setStatus = t => $('#status').textContent = t;
+let downloads = null;
+(async () => { try { if (window.claude && window.claude.use) downloads = await window.claude.use('downloads'); } catch (e) {} })();
+const slug = () => ((st.name || 'favicon').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'favicon') + '-favicons.zip';
+$('#dl').addEventListener('click', async () => {
+  const btn = $('#dl'); btn.disabled = true; setStatus('Building the pack…');
+  try {
+    drawMaster();
+    const files = await buildPack(), blob = zip(files), kb = Math.round(blob.size/1024);
+    const summary = `${files.length} files, ${kb} KB`;
+    if (downloads) {
+      try { await downloads.save({filename: slug(), data: blob}); setStatus(`Saved ${slug()} (${summary}).`); }
+      catch (err) { setStatus(err && err.code === 'declined' ? 'Download cancelled.' : `Could not save the zip here (${err && err.code || 'error'}). Open this page in a browser on a computer.`); }
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = slug(); document.body.appendChild(a); a.click(); a.remove();
+      setStatus(`Built ${summary}. If nothing downloaded, open this page in claude.ai.`);
+    }
+  } catch (err) { setStatus('Something went wrong while building: ' + err.message); }
+  btn.disabled = false;
+});
+
+update();
+if (document.fonts && document.fonts.load) document.fonts.load('800 100px "Hanken Grotesk"').then(update, () => {});
+}
+</script>
+</body>
+</html>
